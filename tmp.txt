@@ -1,0 +1,101 @@
+406:    <div className="h-full flex flex-col relative w-full pt-8 bg-[#F0F3F8]">
+407-      {/* Header */}
+408-      <div className="flex items-center justify-between w-[90vw] max-w-xs mx-auto pb-4 shrink-0 relative z-30">
+409-        <motion.button
+410-          whileTap={{ scale: 0.85 }}
+411-          onClick={() => {
+412-            triggerVibration(15);
+413-            onBack();
+414-          }}
+415-          className="p-2 text-gray-800 rounded-full hover:bg-black/5 transition-colors active:shadow-[inset_2px_2px_5px_#d9dde6,inset_-2px_-2px_5px_#ffffff]"
+416-        >
+417-          <ChevronLeft size={28} />
+418-        </motion.button>
+419-
+420-        <motion.button
+421-          whileTap={{ scale: 0.85 }}
+422-          onClick={() => {
+423-            triggerVibration(15);
+424-            setShowSettings(true);
+425-          }}
+426-          className="p-2 text-gray-800 rounded-full hover:bg-black/5 transition-colors active:shadow-[inset_2px_2px_5px_#d9dde6,inset_-2px_-2px_5px_#ffffff]"
+427-        >
+428-          <Settings size={28} />
+429-        </motion.button>
+430-      </div>
+431-
+432-      {/* Turntable Canvas */}
+433-      <motion.div
+434-        onPanEnd={(event, info) => {
+435-          if (
+436-            info.offset.y > 50 &&
+437-            Math.abs(info.offset.y) > Math.abs(info.offset.x)
+438-          ) {
+439-            triggerVibration(15);
+440-            onBack();
+441-          } else if (
+442-            info.offset.x < -50 &&
+443-            Math.abs(info.offset.x) > Math.abs(info.offset.y)
+444-          ) {
+445-            triggerVibration(15);
+446-            setShowQueue(true);
+447-          }
+448-        }}
+449-        className="px-6 mt-2 relative z-10 shrink-0 flex justify-center w-full touch-none"
+450-      >
+451-        <div className="w-[90%] max-w-sm aspect-square bg-[#F0F3F8] rounded-[40px] shadow-[15px_15px_30px_#d9dde6,-15px_-15px_30px_#ffffff] relative p-4 flex items-center justify-center overflow-hidden">
+452-          {/* Subtle Corner Details / Screws */}
+453-          <div className="absolute top-4 left-4 w-5 h-5 rounded-full bg-[#E5E9F0] shadow-inner flex items-center justify-center">
+454-            <div className="w-1.5 h-1.5 rounded-full bg-gray-300" />
+455-          </div>
+456-          <div className="absolute bottom-4 left-4 w-5 h-5 rounded-full bg-[#E5E9F0] shadow-inner flex flex-wrap items-center justify-center gap-1">
+457-            <div className="w-1.5 h-1.5 rounded-full bg-gray-300" />
+458-          </div>
+459-          <div className="absolute top-4 right-4 w-5 h-5 rounded-full bg-[#E5E9F0] shadow-inner flex items-center justify-center">
+460-            <div className="w-1.5 h-1.5 rounded-full bg-gray-300" />
+461-          </div>
+462-
+463-          {/* Vinyl Record */}
+464-          <motion.div
+465-            style={{ rotate: rotation }}
+466-            onClick={() => triggerVibration([10, 30, 10])}
+467-            className="w-[85%] h-[85%] rounded-full bg-[#111] shadow-2xl relative border-[6px] border-gray-900 flex items-center justify-center overflow-hidden cursor-pointer"
+468-          >
+469-            {/* Vinyl Grooves - with spring synced rotations */}
+470-            <motion.div style={{ rotate: grooveRotate1 }} transition={{ type: "spring", stiffness: 100, damping: 20 }} className="absolute w-[95%] h-[95%] rounded-full vinyl-groove" />
+471-            <motion.div style={{ rotate: grooveRotateSlow }} transition={{ type: "spring", stiffness: 100, damping: 20 }} className="absolute w-[80%] h-[80%] rounded-full vinyl-groove-slow" />
+472-            <motion.div style={{ rotate: grooveRotateReverse }} transition={{ type: "spring", stiffness: 100, damping: 20 }} className="absolute w-[65%] h-[65%] rounded-full vinyl-groove-reverse" />
+473-            <motion.div style={{ rotate: grooveRotate1 }} transition={{ type: "spring", stiffness: 100, damping: 20 }} className="absolute w-[50%] h-[50%] rounded-full vinyl-groove" />
+474-
+475-            {/* Center Label (Album Art) */}
+476-            <div className="w-[30%] h-[30%] rounded-full bg-white relative z-10 border-4 border-[#1A1A1A] overflow-hidden flex items-center justify-center shadow-inner">
+477-              <img
+478-                src={song.coverUrl}
+479-                className="w-full h-full object-cover"
+480-                alt="Album"
+481-              />
+482-              <div className="absolute w-2 h-2 bg-[#F0F3F8] shadow-sm rounded-full z-20 border-[0.5px] border-gray-300" />
+483-            </div>
+484-          </motion.div>
+485-
+486-          {/* Record Player Arm */}
+487-          <div
+488-            className="absolute top-[10%] right-[6%] w-[12%] h-[40%] origin-[50%_15%] transition-transform duration-700 ease-in-out z-20"
+489-            style={{ transform: isPlaying ? "rotate(18deg)" : "rotate(0deg)" }}
+490-          >
+491-            {/* Pivot */}
+492-            <div className="absolute top-0 right-0 w-10 h-10 rounded-full bg-[#E5E9F0] shadow-[3px_3px_6px_#c3c6cd,-3px_-3px_6px_#ffffff] border-2 border-white flex items-center justify-center z-20">
+493-              <div className="w-4 h-4 bg-gray-400 rounded-full shadow-inner" />
+494-            </div>
+495-            {/* Arm pole */}
+496-            <div className="absolute top-4 right-[16px] w-[6px] h-[90%] bg-gradient-to-r from-gray-300 to-gray-500 shadow-[2px_2px_4px_rgba(0,0,0,0.1)] rounded-full origin-top" />
+497-            {/* Headshell offset */}
+498-            <div className="absolute bottom-[-10%] right-[6px] w-[90%] h-[30%] bg-[#E5E9F0] shadow-md rounded-sm transform rotate-[15deg] border border-gray-100 flex justify-center">
+499-              {/* Stylus */}
+500-              <div className="w-0.5 h-2 bg-red-400 absolute bottom-[-4px] right-[4px] rounded-full" />
+501-            </div>
+502-          </div>
+503-        </div>
+504-      </motion.div>
+505-
+506-      {/* Track Info */}

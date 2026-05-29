@@ -1,0 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Vinyl grooves — GPU-friendly with static depth shadows */
+  .vinyl-groove {
+    border: 2px solid rgba(255,255,255,0.12);
+    opacity: 0.35;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.5), inset -1px -1px 2px rgba(255,255,255,0.15);
+  }
+  .vinyl-groove-slow {
+    border: 2px solid rgba(255,255,255,0.09);
+    opacity: 0.3;
+    box-shadow: inset 1px 1px 2px rgba(0,0,0,0.4), inset -1px -1px 2px rgba(255,255,255,0.1);
+  }
+  .vinyl-groove-reverse {
+    border: 2px solid rgba(255,255,255,0.15);
+    opacity: 0.35;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.6), inset -1px -1px 2px rgba(255,255,255,0.2);
+  }
+
+  /* Waveform animation — transform-only, GPU composited */
+  .animate-waveform {
+    animation: waveform-bounce infinite ease-in-out;
+  }
+}
+
+/* Transform-only animations — never animate box-shadow or opacity */
+@keyframes waveform-bounce {
+  0%, 100% { transform: scaleY(1) translateZ(0); }
+  25%      { transform: scaleY(1.5) translateZ(0); }
+  50%      { transform: scaleY(0.8) translateZ(0); }
+  75%      { transform: scaleY(1.75) translateZ(0); }
+}
+
+/* Global performance hints */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Force GPU layer on animated containers */
+.gpu-layer {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Lightweight neumorphic shadow — single layer instead of multi-value */
+.neu-raised {
+  box-shadow: 4px 4px 8px #d9dde6, -4px -4px 8px #ffffff;
+}
+.neu-inset {
+  box-shadow: inset 2px 2px 4px #d9dde6, inset -2px -2px 4px #ffffff;
+}
+.neu-flat {
+  box-shadow: 2px 2px 4px #d9dde6, -2px -2px 4px #ffffff;
+}

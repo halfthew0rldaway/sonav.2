@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    USB Device Filter for Sona Audio Engine
+    
+    Matches any device that exposes a USB Audio Class interface
+    (bDeviceClass = 0x00 with bInterfaceClass = 0x01, or bDeviceClass = 0x01).
+    
+    Using class="0" / subclass="0" / protocol="0" with no vendor/product ID
+    is intentional: it matches ALL USB devices at the activity level, and
+    UsbAudioRouteManager then filters by USB_CLASS_AUDIO (0x01) at runtime.
+    This avoids maintaining a static vendor/product allowlist and ensures
+    compatibility with any standards-compliant USB DAC.
+-->
+<resources>
+    <usb-device class="0" subclass="0" protocol="0" />
+</resources>
